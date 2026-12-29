@@ -1,3 +1,6 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 
 const PROJECTS = [
@@ -6,8 +9,6 @@ const PROJECTS = [
     subtitle: 'High-performance Minecraft plugin architecture & custom HUD frameworks.',
     tag: 'Flagship',
     href: 'https://builtbybit.com',
-    image: '/logo-ic.png',
-    featured: true,
   },
   {
     title: 'Custom Gamemodes',
@@ -41,24 +42,51 @@ const STATS = [
   { value: '100%', label: 'Performance focused' },
 ]
 
-export default function OficialPage() {
+export default function HomePage() {
+  const heroRef = useRef<HTMLElement>(null)
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!heroRef.current) return
+      const rect = heroRef.current.getBoundingClientRect()
+      const maxScroll = Math.max(heroRef.current.offsetHeight - window.innerHeight, 1)
+      const p = Math.min(Math.max(-rect.top / maxScroll, 0), 1)
+      setProgress(p)
+    }
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('resize', handleScroll)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
+    }
+  }, [])
+
+  // Escala de la máscara SVG (de estrella pequeña a pantalla abierta)
+  const maskScale = 1 + Math.pow(progress, 2.2) * 28
+  const maskOpacity = progress > 0.85 ? Math.max(0, 1 - (progress - 0.85) / 0.15) : 1
+  const arrowOpacity = Math.max(0, 1 - progress * 4)
+
   const featured = PROJECTS[0]
   const rest = PROJECTS.slice(1)
 
   return (
-    <div className="min-h-screen bg-[#070709] text-white antialiased selection:bg-red-600 selection:text-white">
+    <div className="min-h-screen bg-[#0a0a0c] text-[#f4f4f5] antialiased selection:bg-[#e11d48] selection:text-white">
+      {/* Navbar flotante estilo Starfish */}
       <header className="fixed inset-x-0 top-0 z-50 p-4 sm:p-6">
-        <nav className="mx-auto flex h-14 max-w-7xl items-center justify-between rounded-3xl border-2 border-red-500/45 bg-[#070709]/80 px-4 backdrop-blur-md sm:h-[72px] sm:px-10">
-          <div className="flex items-center gap-3 sm:gap-10">
+        <nav className="mx-auto flex h-14 max-w-7xl items-center justify-between rounded-3xl border border-white/12 bg-[#0a0a0c]/75 px-4 backdrop-blur-md sm:h-[72px] sm:px-10">
+          <div className="flex items-center gap-4 sm:gap-10">
             <a
               href="#work"
-              className="font-display text-sm sm:text-[18px] uppercase tracking-wide text-red-400 transition-transform duration-150 hover:-rotate-2 hover:scale-105 hover:text-white"
+              className="text-sm sm:text-[16px] font-medium uppercase tracking-wider text-zinc-300 transition-all duration-150 hover:-rotate-2 hover:scale-105 hover:text-white"
             >
               Projects
             </a>
             <a
               href="#about"
-              className="font-display text-sm sm:text-[18px] uppercase tracking-wide text-red-400 transition-transform duration-150 hover:-rotate-2 hover:scale-105 hover:text-white"
+              className="text-sm sm:text-[16px] font-medium uppercase tracking-wider text-zinc-300 transition-all duration-150 hover:-rotate-2 hover:scale-105 hover:text-white"
             >
               About
             </a>
@@ -69,21 +97,21 @@ export default function OficialPage() {
             aria-label="Inv1c home"
             className="mx-2 flex h-9 w-24 shrink-0 items-center justify-center sm:w-32 transition-transform duration-200 hover:scale-105 hover:-rotate-2"
           >
-            <span className="font-display text-lg sm:text-xl font-bold tracking-[0.14em] text-white drop-shadow-[0_0_12px_rgba(239,68,68,0.55)]">
-              INV<span className="text-red-500">1</span>C
+            <span className="text-lg sm:text-xl font-bold tracking-[0.18em] text-white">
+              INV<span className="text-[#e11d48]">1</span>C
             </span>
           </Link>
 
-          <div className="flex items-center gap-3 sm:gap-10">
+          <div className="flex items-center gap-4 sm:gap-10">
             <a
               href="#stats"
-              className="font-display text-sm sm:text-[18px] uppercase tracking-wide text-red-400 transition-transform duration-150 hover:-rotate-2 hover:scale-105 hover:text-white"
+              className="text-sm sm:text-[16px] font-medium uppercase tracking-wider text-zinc-300 transition-all duration-150 hover:-rotate-2 hover:scale-105 hover:text-white"
             >
               Studio
             </a>
             <a
               href="#contact"
-              className="font-display text-sm sm:text-[18px] uppercase tracking-wide text-red-400 transition-transform duration-150 hover:-rotate-2 hover:scale-105 hover:text-white"
+              className="text-sm sm:text-[16px] font-medium uppercase tracking-wider text-zinc-300 transition-all duration-150 hover:-rotate-2 hover:scale-105 hover:text-white"
             >
               Contact
             </a>
@@ -92,34 +120,60 @@ export default function OficialPage() {
       </header>
 
       <main>
-        <section className="relative h-[220vh] bg-[#070709]">
-          <div className="sticky top-0 flex h-svh items-center justify-center overflow-hidden px-6">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(220,38,38,0.22),transparent_62%)]" />
-            <div className="relative z-10 text-center max-w-4xl">
-              <div className="mx-auto mb-8 flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center overflow-hidden rounded-2xl border-2 border-red-500/55 bg-neutral-950/90 shadow-[0_0_45px_rgba(239,68,68,0.35)]">
-                <img src="/logo-ic.png" alt="Inv1c" className="h-full w-full object-cover" />
+        {/* Hero con máscara de estrella que se abre al hacer scroll */}
+        <section ref={heroRef} className="relative h-[250vh] bg-[#0a0a0c]">
+          <div className="sticky top-0 h-svh overflow-hidden">
+            {/* Fondo revelado (puedes cambiar este div por un <video> o <img> cuando quieras) */}
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(225,29,72,0.42),transparent_48%),radial-gradient(circle_at_75%_70%,rgba(159,18,57,0.35),transparent_52%),linear-gradient(135deg,#0f0a0e_0%,#1c0a12_50%,#09090b_100%)]" />
+            <div className="absolute inset-0 flex items-center justify-center px-6 text-center">
+              <div className="max-w-4xl">
+                <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#fb7185] mb-4">
+                  Inv1c Creative Studio
+                </p>
+                <h1 className="text-5xl sm:text-7xl lg:text-8xl font-bold uppercase leading-[0.95] tracking-tight text-white">
+                  Crafting next-gen worlds
+                </h1>
               </div>
-              <p className="font-mono text-xs uppercase tracking-[0.28em] text-red-300/80 mb-4">
-                Minecraft Creative Studio
-              </p>
-              <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl uppercase leading-[0.95] tracking-tight">
-                Redefining what's <span className="text-red-500">possible</span>
-              </h1>
             </div>
 
+            {/* Máscara SVG con hueco en forma de estrella (fill-rule evenodd) */}
+            <div
+              className="pointer-events-none absolute inset-0 flex items-center justify-center"
+              style={{ opacity: maskOpacity }}
+            >
+              <svg
+                viewBox="-500 -500 1000 1000"
+                preserveAspectRatio="xMidYMid slice"
+                className="h-full w-full"
+                style={{
+                  transform: `scale(${maskScale})`,
+                  transformOrigin: '50% 50%',
+                  willChange: 'transform',
+                }}
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M-5000 -5000 H5000 V5000 H-5000 Z M0 -160 L44 -48 L162 -44 L68 30 L100 144 L0 78 L-100 144 L-68 30 L-162 -44 L-44 -48 Z"
+                  fill="#0a0a0c"
+                />
+              </svg>
+            </div>
+
+            {/* Flecha inferior */}
             <a
               href="#manifesto"
               aria-label="Scroll to next section"
-              className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-red-400 animate-pulse"
+              className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-[#fb7185] transition-opacity duration-200 animate-pulse"
+              style={{ opacity: arrowOpacity }}
             >
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2.5"
+                strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="h-10 w-10"
+                className="h-9 w-9"
               >
                 <path d="M5 9l7 7 7-7" />
               </svg>
@@ -127,19 +181,20 @@ export default function OficialPage() {
           </div>
         </section>
 
-        <section id="manifesto" className="relative h-[180vh] bg-red-600 text-white">
+        {/* Manifiesto en carmesí refinado */}
+        <section id="manifesto" className="relative h-[180vh] bg-[#be123c] text-[#f4f4f5]">
           <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden px-6 sm:px-20">
             <div className="mx-auto w-full max-w-7xl">
-              <h2 className="font-display max-w-3xl text-4xl sm:text-6xl lg:text-7xl uppercase leading-[0.95]">
-                The studio behind next-gen Minecraft experiences
+              <h2 className="max-w-3xl text-4xl sm:text-6xl lg:text-7xl font-bold uppercase leading-[0.95]">
+                The studio behind standout Minecraft experiences
               </h2>
 
               <div className="mt-20 flex justify-end sm:mt-32">
-                <div className="max-w-[820px] space-y-6 text-right font-display text-[20px] uppercase leading-[1.3] tracking-[-0.02em] sm:text-[clamp(24px,2.2vw,36px)]">
+                <div className="max-w-[820px] space-y-6 text-right text-[20px] font-medium uppercase leading-[1.3] tracking-[-0.02em] sm:text-[clamp(24px,2.2vw,34px)]">
                   <p>
                     Inv1c started with a simple idea: build the plugins, HUDs and worlds we'd want to play ourselves.
                   </p>
-                  <p className="text-red-100/90">
+                  <p className="text-rose-100/85">
                     Clean architecture, unmistakable visual identity and zero bloat in every release.
                   </p>
                 </div>
@@ -148,10 +203,11 @@ export default function OficialPage() {
           </div>
         </section>
 
-        <section id="work" className="bg-[#070709] px-6 py-24 sm:py-32">
+        {/* Our Work */}
+        <section id="work" className="bg-[#0a0a0c] px-6 py-24 sm:py-32">
           <div className="mx-auto max-w-7xl">
-            <h2 className="font-display text-center text-4xl uppercase text-red-500 sm:text-5xl">
-              Our Work
+            <h2 className="text-center text-4xl font-bold uppercase tracking-tight text-white sm:text-5xl">
+              Our <span className="text-[#e11d48]">Work</span>
             </h2>
 
             <div className="mt-14 space-y-8">
@@ -159,25 +215,21 @@ export default function OficialPage() {
                 href={featured.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block rounded-[2rem] border-2 border-red-500/45 bg-neutral-950/90 p-6 transition-all duration-200 hover:-rotate-1 hover:scale-[1.015] hover:border-red-400 hover:shadow-[0_0_38px_rgba(239,68,68,0.22)] sm:p-10"
+                className="group block rounded-[2rem] border border-white/12 bg-zinc-950/90 p-6 transition-all duration-200 hover:-rotate-1 hover:scale-[1.015] hover:border-[#e11d48]/70 hover:shadow-[0_0_40px_rgba(225,29,72,0.16)] sm:p-10"
               >
-                <div className="relative overflow-hidden rounded-2xl border border-red-500/20 bg-gradient-to-br from-red-950/60 via-neutral-950 to-black aspect-video flex items-center justify-center">
-                  <img
-                    src={featured.image}
-                    alt={featured.title}
-                    className="h-32 w-32 sm:h-44 sm:w-44 rounded-2xl object-cover shadow-[0_0_40px_rgba(239,68,68,0.35)] transition-transform duration-300 group-hover:scale-105"
-                  />
+                <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#2a0b14] via-zinc-950 to-black aspect-video flex items-center justify-center">
+                  <span className="text-2xl sm:text-4xl font-bold uppercase tracking-[0.22em] text-white/90 transition-transform duration-300 group-hover:scale-105">
+                    {featured.tag}
+                  </span>
                 </div>
                 <div className="mt-6 flex items-center justify-between gap-4">
                   <div>
-                    <h3 className="font-display text-2xl uppercase text-white sm:text-3xl">
+                    <h3 className="text-2xl font-bold uppercase text-white sm:text-3xl">
                       {featured.title}
                     </h3>
-                    <p className="mt-2 text-base text-neutral-300">{featured.subtitle}</p>
+                    <p className="mt-2 text-base text-zinc-400">{featured.subtitle}</p>
                   </div>
-                  <span className="shrink-0 font-mono text-xs uppercase tracking-widest text-red-400">
-                    ↗
-                  </span>
+                  <span className="shrink-0 font-mono text-sm text-[#fb7185]">↗</span>
                 </div>
               </a>
 
@@ -188,17 +240,17 @@ export default function OficialPage() {
                     href={project.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group block rounded-[2rem] border-2 border-red-500/30 bg-neutral-950/80 p-6 transition-all duration-200 hover:-rotate-1 hover:scale-[1.015] hover:border-red-400/80 hover:shadow-[0_0_28px_rgba(239,68,68,0.18)] sm:p-10"
+                    className="group block rounded-[2rem] border border-white/10 bg-zinc-950/80 p-6 transition-all duration-200 hover:-rotate-1 hover:scale-[1.015] hover:border-[#e11d48]/60 hover:shadow-[0_0_28px_rgba(225,29,72,0.12)] sm:p-10"
                   >
-                    <div className="relative overflow-hidden rounded-2xl border border-red-500/15 bg-gradient-to-br from-red-950/40 via-neutral-900 to-black aspect-video flex items-center justify-center p-6">
-                      <span className="font-display text-xl sm:text-2xl uppercase tracking-widest text-red-400/75 transition-transform duration-300 group-hover:scale-105 group-hover:text-red-300">
+                    <div className="relative overflow-hidden rounded-2xl border border-white/5 bg-gradient-to-br from-[#1e0a10] via-zinc-900 to-black aspect-video flex items-center justify-center p-6">
+                      <span className="text-xl sm:text-2xl font-bold uppercase tracking-[0.2em] text-rose-300/80 transition-transform duration-300 group-hover:scale-105 group-hover:text-white">
                         {project.tag}
                       </span>
                     </div>
-                    <h3 className="font-display mt-6 text-2xl uppercase text-white sm:text-3xl">
+                    <h3 className="mt-6 text-2xl font-bold uppercase text-white sm:text-3xl">
                       {project.title}
                     </h3>
-                    <p className="mt-3 text-base text-neutral-400">{project.subtitle}</p>
+                    <p className="mt-3 text-base text-zinc-400">{project.subtitle}</p>
                   </a>
                 ))}
               </div>
@@ -206,21 +258,22 @@ export default function OficialPage() {
           </div>
         </section>
 
-        <section id="stats" className="border-y-2 border-red-500/25 bg-neutral-950/70 px-6 py-20 sm:py-28">
+        {/* Scoreboard */}
+        <section id="stats" className="border-y border-white/10 bg-zinc-950/60 px-6 py-20 sm:py-28">
           <div className="mx-auto max-w-7xl">
-            <h2 className="font-display text-center text-3xl uppercase text-red-400 sm:text-4xl">
+            <h2 className="text-center text-3xl font-bold uppercase text-white sm:text-4xl">
               The Scoreboard
             </h2>
             <div className="mt-12 grid gap-8 sm:grid-cols-3 text-center">
               {STATS.map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-[2rem] border-2 border-red-500/25 bg-[#070709] p-8"
+                  className="rounded-[2rem] border border-white/10 bg-[#0a0a0c] p-8"
                 >
-                  <div className="font-display text-5xl sm:text-6xl text-white">
+                  <div className="text-5xl font-bold sm:text-6xl text-white">
                     {stat.value}
                   </div>
-                  <p className="mt-3 text-sm uppercase tracking-widest text-red-300/80">
+                  <p className="mt-3 text-xs uppercase tracking-[0.2em] text-[#fb7185]">
                     {stat.label}
                   </p>
                 </div>
@@ -229,42 +282,46 @@ export default function OficialPage() {
           </div>
         </section>
 
-        <section id="about" className="bg-[#070709] px-6 py-24 sm:py-32">
+        {/* About */}
+        <section id="about" className="bg-[#0a0a0c] px-6 py-24 sm:py-32">
           <div className="mx-auto max-w-4xl text-center">
-            <h2 className="font-display text-4xl uppercase text-red-500 sm:text-5xl">
-              About Inv1c
+            <h2 className="text-4xl font-bold uppercase text-white sm:text-5xl">
+              About <span className="text-[#e11d48]">Inv1c</span>
             </h2>
-            <p className="mt-8 text-lg sm:text-xl leading-relaxed text-neutral-300">
+            <p className="mt-8 text-lg sm:text-xl leading-relaxed text-zinc-300">
               We craft custom Minecraft plugins, interfaces and interactive experiences with a sharp focus on feel, performance and visual identity. If we wouldn't play it ourselves, we don't ship it.
             </p>
           </div>
         </section>
 
-        <section id="contact" className="border-t-2 border-red-500/25 bg-neutral-950/80 px-6 py-24">
+        {/* Contact */}
+        <section id="contact" className="border-t border-white/10 bg-zinc-950/70 px-6 py-24">
           <div className="mx-auto max-w-7xl">
-            <h2 className="font-display text-center text-4xl uppercase text-white sm:text-5xl">
+            <h2 className="text-center text-4xl font-bold uppercase text-white sm:text-5xl">
               Get in touch
             </h2>
             <div className="mt-14 grid gap-6 sm:grid-cols-3">
-              <div className="rounded-[2rem] border-2 border-red-500/30 bg-[#070709] p-8 flex flex-col justify-between">
+              <div className="rounded-[2rem] border border-white/10 bg-[#0a0a0c] p-8 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-display text-2xl uppercase text-red-400">Work with us</h3>
-                  <p className="mt-3 text-sm text-neutral-400">
+                  <h3 className="text-2xl font-bold uppercase text-[#fb7185]">Work with us</h3>
+                  <p className="mt-3 text-sm text-zinc-400">
                     Custom plugins, server systems and collaborations.
                   </p>
                 </div>
-                <Link
-                  href="/"
-                  className="mt-8 inline-flex w-fit items-center gap-2 rounded-xl border border-red-500/45 bg-red-600/90 px-5 py-3 font-display text-xs uppercase tracking-wider text-white transition hover:bg-red-500"
+                <a
+                  href="https://inv1c.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-8 inline-flex w-fit items-center gap-2 rounded-xl bg-[#e11d48] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#be123c]"
                 >
                   Open Links ↗
-                </Link>
+                </a>
               </div>
 
-              <div className="rounded-[2rem] border-2 border-red-500/30 bg-[#070709] p-8 flex flex-col justify-between">
+              <div className="rounded-[2rem] border border-white/10 bg-[#0a0a0c] p-8 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-display text-2xl uppercase text-red-400">Marketplace</h3>
-                  <p className="mt-3 text-sm text-neutral-400">
+                  <h3 className="text-2xl font-bold uppercase text-[#fb7185]">Marketplace</h3>
+                  <p className="mt-3 text-sm text-zinc-400">
                     Browse our released plugins and resources on BuiltByBit.
                   </p>
                 </div>
@@ -272,40 +329,42 @@ export default function OficialPage() {
                   href="https://builtbybit.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-8 inline-flex w-fit items-center gap-2 rounded-xl border border-red-500/40 bg-neutral-900 px-5 py-3 font-display text-xs uppercase tracking-wider text-white transition hover:border-red-400"
+                  className="mt-8 inline-flex w-fit items-center gap-2 rounded-xl border border-white/15 bg-zinc-900 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#e11d48]"
                 >
                   BuiltByBit ↗
                 </a>
               </div>
 
-              <div className="rounded-[2rem] border-2 border-red-500/30 bg-[#070709] p-8 flex flex-col justify-between">
+              <div className="rounded-[2rem] border border-white/10 bg-[#0a0a0c] p-8 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-display text-2xl uppercase text-red-400">Need a hand?</h3>
-                  <p className="mt-3 text-sm text-neutral-400">
+                  <h3 className="text-2xl font-bold uppercase text-[#fb7185]">Need a hand?</h3>
+                  <p className="mt-3 text-sm text-zinc-400">
                     For support and updates, join our community channels.
                   </p>
                 </div>
-                <Link
-                  href="/"
-                  className="mt-8 inline-flex w-fit items-center gap-2 rounded-xl border border-red-500/40 bg-neutral-900 px-5 py-3 font-display text-xs uppercase tracking-wider text-white transition hover:border-red-400"
+                <a
+                  href="https://inv1c.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-8 inline-flex w-fit items-center gap-2 rounded-xl border border-white/15 bg-zinc-900 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#e11d48]"
                 >
                   Join Discord ↗
-                </Link>
+                </a>
               </div>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-red-500/20 bg-[#070709] px-6 py-10">
+      <footer className="border-t border-white/10 bg-[#0a0a0c] px-6 py-10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-zinc-500">
             © 2026 Inv1c Studio. All rights reserved.
           </p>
-          <div className="flex items-center gap-6 text-xs uppercase tracking-wider text-neutral-400">
-            <a href="#work" className="hover:text-red-400 transition">Projects</a>
-            <a href="#about" className="hover:text-red-400 transition">About</a>
-            <Link href="/" className="hover:text-red-400 transition">Link-in-bio</Link>
+          <div className="flex items-center gap-6 text-xs uppercase tracking-wider text-zinc-400">
+            <a href="#work" className="hover:text-white transition">Projects</a>
+            <a href="#about" className="hover:text-white transition">About</a>
+            <a href="https://inv1c.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">Link-in-bio</a>
           </div>
         </div>
       </footer>
