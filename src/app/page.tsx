@@ -42,9 +42,35 @@ const STATS = [
   { value: '100%', label: 'Performance focused' },
 ]
 
+const NEWSLETTER_NOTES = [
+  {
+    code: 'PATCH // 04.2',
+    title: 'Async Packet & HUD Pipeline',
+    detail: 'Sustituye aquí el resumen de tu newsletter sobre rendimiento o releases.',
+  },
+  {
+    code: 'DEVLOG // 09',
+    title: 'Crimson Realm Lighting & Menus',
+    detail: 'Añade aquí el segundo bloque de texto de tu newsletter (sin carrusel).',
+  },
+  {
+    code: 'ROADMAP // Q1',
+    title: 'Marketplace Drops & SDK',
+    detail: 'Incluye aquí el aviso o enlace de tu newsletter para creadores.',
+  },
+]
+
+const REALM_DISCIPLINES = [
+  { name: 'Vanguard Core', role: 'Systems & Async', tier: 'Tier IV' },
+  { name: 'HUD Weaver', role: 'Resource Packs & UI', tier: 'Tier III' },
+  { name: 'World Architect', role: 'Arenas & Events', tier: 'Tier IV' },
+  { name: 'Profiler', role: 'TPS & Scaling', tier: 'Tier II' },
+]
+
 export default function HomePage() {
   const heroRef = useRef<HTMLElement>(null)
   const [progress, setProgress] = useState(0)
+  const [copiedIp, setCopiedIp] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -64,13 +90,22 @@ export default function HomePage() {
     }
   }, [])
 
-  // Escala de la máscara SVG (de estrella pequeña a pantalla abierta)
   const maskScale = 1 + Math.pow(progress, 2.2) * 28
   const maskOpacity = progress > 0.85 ? Math.max(0, 1 - (progress - 0.85) / 0.15) : 1
   const arrowOpacity = Math.max(0, 1 - progress * 4)
 
   const featured = PROJECTS[0]
   const rest = PROJECTS.slice(1)
+
+  const handleCopyIp = async () => {
+    try {
+      await navigator.clipboard.writeText('play.inv1c.studio')
+      setCopiedIp(true)
+      setTimeout(() => setCopiedIp(false), 1800)
+    } catch {
+      setCopiedIp(false)
+    }
+  }
 
   return (
     <div className="min-h-screen bg-[#0a0a0c] text-[#f4f4f5] antialiased selection:bg-[#e11d48] selection:text-white">
@@ -80,15 +115,15 @@ export default function HomePage() {
           <div className="flex items-center gap-4 sm:gap-10">
             <a
               href="#work"
-              className="text-sm sm:text-[16px] font-medium uppercase tracking-wider text-zinc-300 transition-all duration-150 hover:-rotate-2 hover:scale-105 hover:text-white"
+              className="text-sm sm:text-[16px] font-medium uppercase tracking-wider text-zinc-300 transition-transform duration-150 hover:-rotate-2 hover:scale-105 hover:text-white"
             >
               Projects
             </a>
             <a
-              href="#about"
-              className="text-sm sm:text-[16px] font-medium uppercase tracking-wider text-zinc-300 transition-all duration-150 hover:-rotate-2 hover:scale-105 hover:text-white"
+              href="#newsletter"
+              className="text-sm sm:text-[16px] font-medium uppercase tracking-wider text-zinc-300 transition-transform duration-150 hover:-rotate-2 hover:scale-105 hover:text-white"
             >
-              About
+              Dispatch
             </a>
           </div>
 
@@ -104,14 +139,14 @@ export default function HomePage() {
 
           <div className="flex items-center gap-4 sm:gap-10">
             <a
-              href="#stats"
-              className="text-sm sm:text-[16px] font-medium uppercase tracking-wider text-zinc-300 transition-all duration-150 hover:-rotate-2 hover:scale-105 hover:text-white"
+              href="#realms"
+              className="text-sm sm:text-[16px] font-medium uppercase tracking-wider text-zinc-300 transition-transform duration-150 hover:-rotate-2 hover:scale-105 hover:text-white"
             >
-              Studio
+              Realms
             </a>
             <a
               href="#contact"
-              className="text-sm sm:text-[16px] font-medium uppercase tracking-wider text-zinc-300 transition-all duration-150 hover:-rotate-2 hover:scale-105 hover:text-white"
+              className="text-sm sm:text-[16px] font-medium uppercase tracking-wider text-zinc-300 transition-transform duration-150 hover:-rotate-2 hover:scale-105 hover:text-white"
             >
               Contact
             </a>
@@ -120,11 +155,25 @@ export default function HomePage() {
       </header>
 
       <main>
-        {/* Hero con máscara de estrella que se abre al hacer scroll */}
+        {/* Hero con máscara glitch + fondo HUD/Wynncraft (sin carrusel) */}
         <section ref={heroRef} className="relative h-[250vh] bg-[#0a0a0c]">
           <div className="sticky top-0 h-svh overflow-hidden">
-            {/* Fondo revelado (puedes cambiar este div por un <video> o <img> cuando quieras) */}
+            {/* Fondo revelado */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(225,29,72,0.42),transparent_48%),radial-gradient(circle_at_75%_70%,rgba(159,18,57,0.35),transparent_52%),linear-gradient(135deg,#0f0a0e_0%,#1c0a12_50%,#09090b_100%)]" />
+            <div
+              className="pointer-events-none absolute inset-0 opacity-25"
+              style={{
+                backgroundImage:
+                  'linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)',
+                backgroundSize: '48px 48px',
+              }}
+            />
+            <div className="pointer-events-none absolute inset-x-6 top-28 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-rose-200/60 sm:inset-x-12">
+              <span>SEC // INV1C-REALM-01</span>
+              <span className="hidden sm:inline">MODE // RPG-SYSTEMS</span>
+              <span>EU-WEST · 99.9%</span>
+            </div>
+
             <div className="absolute inset-0 flex items-center justify-center px-6 text-center">
               <div className="max-w-4xl">
                 <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#fb7185] mb-4">
@@ -133,10 +182,25 @@ export default function HomePage() {
                 <h1 className="text-5xl sm:text-7xl lg:text-8xl font-bold uppercase leading-[0.95] tracking-tight text-white">
                   Crafting next-gen worlds
                 </h1>
+                <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={handleCopyIp}
+                    className="rounded-xl border border-[#fb7185]/40 bg-[#0a0a0c]/85 px-4 py-2.5 font-mono text-xs uppercase tracking-widest text-rose-100 transition hover:border-[#e11d48] hover:bg-[#e11d48]/15"
+                  >
+                    {copiedIp ? 'IP COPIADA · play.inv1c.studio' : 'IP · play.inv1c.studio'}
+                  </button>
+                  <a
+                    href="#newsletter"
+                    className="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 font-mono text-xs uppercase tracking-widest text-zinc-200 transition hover:border-white/35"
+                  >
+                    Latest Dispatch ↓
+                  </a>
+                </div>
               </div>
             </div>
 
-            {/* Máscara SVG con hueco en forma de estrella (fill-rule evenodd) */}
+            {/* Máscara SVG con corte glitch */}
             <div
               className="pointer-events-none absolute inset-0 flex items-center justify-center"
               style={{ opacity: maskOpacity }}
@@ -153,13 +217,12 @@ export default function HomePage() {
               >
                 <path
                   fillRule="evenodd"
-                  d="M-5000 -5000 H5000 V5000 H-5000 Z M0 -185 L125 -95 L175 0 L125 95 L0 185 L-125 95 L-175 0 L-125 -95 Z"
+                  d="M-5000 -5000 H5000 V5000 H-5000 Z M-190 -150 H95 V-105 H-190 Z M-110 -105 H195 V-55 H-110 Z M-230 -55 H60 V-5 H-230 Z M-65 -5 H225 V45 H-65 Z M-175 45 H140 V95 H-175 Z M-80 95 H185 V140 H-80 Z M-210 140 H45 V175 H-210 Z"
                   fill="#0a0a0c"
                 />
               </svg>
             </div>
 
-            {/* Flecha inferior */}
             <a
               href="#manifesto"
               aria-label="Scroll to next section"
@@ -199,6 +262,78 @@ export default function HomePage() {
                   </p>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Elementos de newsletter (sin imágenes de carrusel) + estética Wynncraft */}
+        <section id="newsletter" className="border-b border-white/10 bg-[#0d0a0d] px-6 py-20 sm:py-28">
+          <div className="mx-auto max-w-7xl">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#fb7185]">
+                  Newsletter Dispatch · No Carousel
+                </p>
+                <h2 className="mt-2 text-3xl font-bold uppercase text-white sm:text-5xl">
+                  Chronicles & <span className="text-[#e11d48]">Patch Notes</span>
+                </h2>
+              </div>
+              <span className="font-mono text-xs uppercase tracking-widest text-zinc-400">
+                Issue #12 · Winter Build
+              </span>
+            </div>
+
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
+              {NEWSLETTER_NOTES.map((item) => (
+                <article
+                  key={item.code}
+                  className="rounded-[1.75rem] border border-white/10 bg-[#0a0a0c] p-7 transition duration-200 hover:-translate-y-1 hover:border-[#e11d48]/60"
+                >
+                  <span className="inline-block rounded-md border border-[#e11d48]/35 bg-[#e11d48]/10 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#fb7185]">
+                    {item.code}
+                  </span>
+                  <h3 className="mt-4 text-xl font-bold uppercase text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                    {item.detail}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Disciplinas estilo Wynncraft (Realms & Archetypes) */}
+        <section id="realms" className="bg-[#0a0a0c] px-6 py-20 sm:py-24">
+          <div className="mx-auto max-w-7xl">
+            <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-5">
+              <h2 className="text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl">
+                Archetypes & Systems
+              </h2>
+              <span className="font-mono text-xs uppercase tracking-widest text-[#fb7185]">
+                Wynncraft-inspired HUD
+              </span>
+            </div>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {REALM_DISCIPLINES.map((disc) => (
+                <div
+                  key={disc.name}
+                  className="rounded-2xl border border-white/10 bg-zinc-950/90 p-5 transition hover:border-[#e11d48]/60"
+                >
+                  <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-zinc-400">
+                    <span>{disc.tier}</span>
+                    <span className="text-[#fb7185]">● ONLINE</span>
+                  </div>
+                  <h3 className="mt-3 text-lg font-bold uppercase text-white">
+                    {disc.name}
+                  </h3>
+                  <p className="mt-1 text-xs uppercase tracking-wider text-zinc-400">
+                    {disc.role}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -282,18 +417,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* About */}
-        <section id="about" className="bg-[#0a0a0c] px-6 py-24 sm:py-32">
-          <div className="mx-auto max-w-4xl text-center">
-            <h2 className="text-4xl font-bold uppercase text-white sm:text-5xl">
-              About <span className="text-[#e11d48]">Inv1c</span>
-            </h2>
-            <p className="mt-8 text-lg sm:text-xl leading-relaxed text-zinc-300">
-              We craft custom Minecraft plugins, interfaces and interactive experiences with a sharp focus on feel, performance and visual identity. If we wouldn't play it ourselves, we don't ship it.
-            </p>
-          </div>
-        </section>
-
         {/* Contact */}
         <section id="contact" className="border-t border-white/10 bg-zinc-950/70 px-6 py-24">
           <div className="mx-auto max-w-7xl">
@@ -363,7 +486,7 @@ export default function HomePage() {
           </p>
           <div className="flex items-center gap-6 text-xs uppercase tracking-wider text-zinc-400">
             <a href="#work" className="hover:text-white transition">Projects</a>
-            <a href="#about" className="hover:text-white transition">About</a>
+            <a href="#newsletter" className="hover:text-white transition">Dispatch</a>
             <a href="https://inv1c.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">Link-in-bio</a>
           </div>
         </div>
