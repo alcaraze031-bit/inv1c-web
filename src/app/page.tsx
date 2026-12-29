@@ -153,7 +153,7 @@ export default function HomePage() {
               >
                 <path
                   fillRule="evenodd"
-                  d="M-5000 -5000 H5000 V5000 H-5000 Z M0 -160 L44 -48 L162 -44 L68 30 L100 144 L0 78 L-100 144 L-68 30 L-162 -44 L-44 -48 Z"
+                  d="M-5000 -5000 H5000 V5000 H-5000 Z M0 -185 L125 -95 L175 0 L125 95 L0 185 L-125 95 L-175 0 L-125 -95 Z"
                   fill="#0a0a0c"
                 />
               </svg>
