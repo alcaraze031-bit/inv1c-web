@@ -38,59 +38,53 @@ export function ContactDropdown({
       </button>
 
       {open && (
-        <div className="mt-2.5 flex flex-col gap-3 rounded-xl border border-white/15 bg-neutral-950/90 p-4 text-sm text-white backdrop-blur-md">
+        <div className="mt-2.5 flex flex-col divide-y divide-white/10 rounded-xl border border-white/15 bg-neutral-950/90 text-sm text-white backdrop-blur-md overflow-hidden">
           {/* Discord */}
-          <div className="flex flex-col gap-2.5 border-b border-white/10 pb-3">
-            <div>
-              <p className="text-xs uppercase tracking-wider text-neutral-400">Official channel</p>
+          <a
+            href={discordUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between gap-4 px-4 py-3.5 transition hover:bg-white/5"
+          >
+            <div className="min-w-0">
+              <p className="text-[11px] uppercase tracking-wider text-neutral-400">Official channel</p>
               <p className="font-semibold text-white">Discord · {discordHandle}</p>
+              <p className="mt-0.5 text-xs text-neutral-400">
+                Fast ticket support, community questions & live updates.
+              </p>
             </div>
-            <p className="text-xs leading-relaxed text-neutral-400">
-              For fast ticket support, community questions, and live updates.
-            </p>
-            <a
-              href={discordUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full rounded-lg bg-white px-4 py-2.5 text-center text-xs font-semibold text-black transition hover:bg-neutral-200"
-            >
-              Open Discord ↗
-            </a>
-          </div>
+            <span className="shrink-0 text-sm text-neutral-300">↗</span>
+          </a>
 
-          {/* Support Email */}
-          <div className="flex flex-col gap-2.5 border-b border-white/10 pb-3">
-            <div>
-              <p className="text-xs uppercase tracking-wider text-neutral-400">Technical support</p>
-              <p className="font-semibold text-white">{supportEmail}</p>
-            </div>
-            <p className="text-xs leading-relaxed text-neutral-400">
-              For plugin issues, bugs, installation or configuration errors, licenses, billing, payments, and technical help.
-            </p>
-            <a
-              href={`mailto:${supportEmail}`}
-              className="w-full rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-center text-xs font-semibold text-white transition hover:bg-white/20"
-            >
-              Email support ↗
-            </a>
-          </div>
-
-          {/* Contact Email */}
-          <div className="flex flex-col gap-2.5">
-            <div>
-              <p className="text-xs uppercase tracking-wider text-neutral-400">General inquiries</p>
+          {/* General Inquiries */}
+          <a
+            href={`mailto:${contactEmail}`}
+            className="flex items-center justify-between gap-4 px-4 py-3.5 transition hover:bg-white/5"
+          >
+            <div className="min-w-0">
+              <p className="text-[11px] uppercase tracking-wider text-neutral-400">General inquiries</p>
               <p className="font-semibold text-white">{contactEmail}</p>
+              <p className="mt-0.5 text-xs text-neutral-400">
+                Partnerships, quotes, custom commissions, or press.
+              </p>
             </div>
-            <p className="text-xs leading-relaxed text-neutral-400">
-              For general inquiries, partnerships, quotes, custom commissions, or press.
-            </p>
-            <a
-              href={`mailto:${contactEmail}`}
-              className="w-full rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-center text-xs font-semibold text-white transition hover:bg-white/20"
-            >
-              Send general email ↗
-            </a>
-          </div>
+            <span className="shrink-0 text-sm text-neutral-300">↗</span>
+          </a>
+
+          {/* Technical Support */}
+          <a
+            href={`mailto:${supportEmail}`}
+            className="flex items-center justify-between gap-4 px-4 py-3.5 transition hover:bg-white/5"
+          >
+            <div className="min-w-0">
+              <p className="text-[11px] uppercase tracking-wider text-neutral-400">Technical support</p>
+              <p className="font-semibold text-white">{supportEmail}</p>
+              <p className="mt-0.5 text-xs text-neutral-400">
+                Plugin issues, bugs, installation, licenses & billing.
+              </p>
+            </div>
+            <span className="shrink-0 text-sm text-neutral-300">↗</span>
+          </a>
         </div>
       )}
     </div>
