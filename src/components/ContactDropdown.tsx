@@ -8,7 +8,7 @@ type ContactDropdownProps = {
 }
 
 export default function ContactDropdown({
-  discordUrl = 'https://discord.com',
+  discordUrl = 'https://discord.gg/Xd9wQctFa',
   discordHandle = '@Inv1c',
 }: ContactDropdownProps) {
   const [open, setOpen] = useState(false)
