@@ -67,7 +67,7 @@ async function LinkBioContent() {
       {/* Bloques principales */}
         <div className="w-full mt-6 mb-2 text-center">
           <h2 className="font-display text-xs uppercase tracking-[0.22em] text-red-200/80">
-            {/* Buy the pluggin */}
+            Buy the pluggin
           </h2>
         </div>
       <div className="w-full"><LaunchCountdown targetDate="2027-01-10T18:00:00+01:00" pluginName="TeamsPlugin" /></div>
