@@ -22,7 +22,7 @@ export function LaunchCountdown(_props?: { targetDate?: string; pluginName?: str
         { u: "Mins", v: randomDigits() },
         { u: "Secs", v: randomDigits() },
       ]);
-    }, 350);
+    }, 450);
 
     return () => clearInterval(interval);
   }, []);
@@ -46,7 +46,7 @@ export function LaunchCountdown(_props?: { targetDate?: string; pluginName?: str
       </div>
 
       <p className="mt-4 text-xs text-white/70 sm:text-sm">
-        The launch date is set. Follow <span className="font-semibold text-white">INV1C</span> on social media for the reveal and updates.
+        The launch date is set. Follow <span className="font-semibold text-white">INV1C</span> on social media to discover the reveal, sneak peeks, and more.
       </p>
     </div>
   );
