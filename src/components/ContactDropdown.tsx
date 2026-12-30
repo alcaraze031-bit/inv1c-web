@@ -16,17 +16,6 @@ export function ContactDropdown({
   contactEmail = 'contact@inv1c.com',
 }: ContactDropdownProps) {
   const [open, setOpen] = useState(false);
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
-
-  const handleCopy = async (value: string, key: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopiedKey(key);
-      setTimeout(() => setCopiedKey(null), 1800);
-    } catch {
-      // Fallback silencioso
-    }
-  };
 
   return (
     <div className="w-full">
@@ -51,22 +40,13 @@ export function ContactDropdown({
       {open && (
         <div className="mt-2.5 flex flex-col gap-3 rounded-xl border border-white/15 bg-neutral-950/90 p-4 text-sm text-white backdrop-blur-md">
           {/* Discord */}
-          <div className="flex flex-col gap-2.5 pb-3 border-b border-white/10">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-xs uppercase tracking-wider text-neutral-400">Canal oficial</p>
-                <p className="font-semibold text-white">Discord · {discordHandle}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => handleCopy(discordHandle, 'discord')}
-                className="rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-white/20"
-              >
-                {copiedKey === 'discord' ? 'Copiado ✓' : 'Copiar'}
-              </button>
+          <div className="flex flex-col gap-2.5 border-b border-white/10 pb-3">
+            <div>
+              <p className="text-xs uppercase tracking-wider text-neutral-400">Official channel</p>
+              <p className="font-semibold text-white">Discord · {discordHandle}</p>
             </div>
             <p className="text-xs leading-relaxed text-neutral-400">
-              Para soporte rápido mediante tickets, dudas con la comunidad y novedades en directo.
+              For fast ticket support, community questions, and live updates.
             </p>
             <a
               href={discordUrl}
@@ -74,59 +54,41 @@ export function ContactDropdown({
               rel="noopener noreferrer"
               className="w-full rounded-lg bg-white px-4 py-2.5 text-center text-xs font-semibold text-black transition hover:bg-neutral-200"
             >
-              Abrir Discord ↗
+              Open Discord ↗
             </a>
           </div>
 
           {/* Support Email */}
-          <div className="flex flex-col gap-2.5 pb-3 border-b border-white/10">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-xs uppercase tracking-wider text-neutral-400">Soporte técnico</p>
-                <p className="font-semibold text-white">{supportEmail}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => handleCopy(supportEmail, 'support')}
-                className="rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-white/20"
-              >
-                {copiedKey === 'support' ? 'Copiado ✓' : 'Copiar'}
-              </button>
+          <div className="flex flex-col gap-2.5 border-b border-white/10 pb-3">
+            <div>
+              <p className="text-xs uppercase tracking-wider text-neutral-400">Technical support</p>
+              <p className="font-semibold text-white">{supportEmail}</p>
             </div>
             <p className="text-xs leading-relaxed text-neutral-400">
-              Para problemas con plugins, bugs, errores de instalación o configuración, licencias, facturación o pagos y ayuda técnica.
+              For plugin issues, bugs, installation or configuration errors, licenses, billing, payments, and technical help.
             </p>
             <a
               href={`mailto:${supportEmail}`}
               className="w-full rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-center text-xs font-semibold text-white transition hover:bg-white/20"
             >
-              Enviar correo de soporte ↗
+              Email support ↗
             </a>
           </div>
 
           {/* Contact Email */}
           <div className="flex flex-col gap-2.5">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-xs uppercase tracking-wider text-neutral-400">Consultas generales</p>
-                <p className="font-semibold text-white">{contactEmail}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => handleCopy(contactEmail, 'contact')}
-                className="rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-white/20"
-              >
-                {copiedKey === 'contact' ? 'Copiado ✓' : 'Copiar'}
-              </button>
+            <div>
+              <p className="text-xs uppercase tracking-wider text-neutral-400">General inquiries</p>
+              <p className="font-semibold text-white">{contactEmail}</p>
             </div>
             <p className="text-xs leading-relaxed text-neutral-400">
-              Para consultas generales, alianzas, presupuestos, encargos a medida o prensa.
+              For general inquiries, partnerships, quotes, custom commissions, or press.
             </p>
             <a
               href={`mailto:${contactEmail}`}
               className="w-full rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-center text-xs font-semibold text-white transition hover:bg-white/20"
             >
-              Enviar correo general ↗
+              Send general email ↗
             </a>
           </div>
         </div>
