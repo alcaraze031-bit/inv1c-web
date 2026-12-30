@@ -38,7 +38,7 @@ export function ContactDropdown({
       </button>
 
       {open && (
-        <div className="mt-2.5 flex flex-col divide-y divide-white/10 rounded-xl border border-white/15 bg-neutral-950/90 text-sm text-white backdrop-blur-md overflow-hidden">
+        <div className="mt-2.5 flex flex-col divide-y divide-white/10 overflow-hidden rounded-xl border border-white/15 bg-neutral-950/90 text-sm text-white backdrop-blur-md">
           {/* Discord */}
           <a
             href={discordUrl}
