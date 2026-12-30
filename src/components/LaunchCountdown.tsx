@@ -14,7 +14,7 @@ function randomToken() {
     : randomDigits();
 }
 
-export default function LaunchCountdown() {
+export function LaunchCountdown(_props?: { targetDate?: string; pluginName?: string }) {
   const [slots, setSlots] = useState([
     { u: "Days", v: "--" },
     { u: "Hours", v: "--" },
@@ -94,3 +94,5 @@ export default function LaunchCountdown() {
     </section>
   );
 }
+
+export default LaunchCountdown;
