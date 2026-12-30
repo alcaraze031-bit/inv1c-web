@@ -40,12 +40,7 @@ export function ContactDropdown({
       {open && (
         <div className="mt-2.5 flex flex-col divide-y divide-white/10 overflow-hidden rounded-xl border border-white/15 bg-neutral-950/90 text-sm text-white backdrop-blur-md">
           {/* Discord */}
-          <a
-            href={discordUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between gap-4 px-4 py-3.5 transition hover:bg-white/5"
-          >
+          <div className="flex items-center justify-between gap-4 px-4 py-3.5">
             <div className="min-w-0">
               <p className="text-[11px] uppercase tracking-wider text-neutral-400">Official channel</p>
               <p className="font-semibold text-white">Discord · {discordHandle}</p>
@@ -53,14 +48,18 @@ export function ContactDropdown({
                 Fast ticket support, community questions & live updates.
               </p>
             </div>
-            <span className="shrink-0 text-sm text-neutral-300">↗</span>
-          </a>
+            <a
+              href={discordUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-black transition hover:bg-neutral-200"
+            >
+              Open
+            </a>
+          </div>
 
           {/* General Inquiries */}
-          <a
-            href={`mailto:${contactEmail}`}
-            className="flex items-center justify-between gap-4 px-4 py-3.5 transition hover:bg-white/5"
-          >
+          <div className="flex items-center justify-between gap-4 px-4 py-3.5">
             <div className="min-w-0">
               <p className="text-[11px] uppercase tracking-wider text-neutral-400">General inquiries</p>
               <p className="font-semibold text-white">{contactEmail}</p>
@@ -68,14 +67,16 @@ export function ContactDropdown({
                 Partnerships, quotes, custom commissions, or press.
               </p>
             </div>
-            <span className="shrink-0 text-sm text-neutral-300">↗</span>
-          </a>
+            <a
+              href={`mailto:${contactEmail}`}
+              className="shrink-0 rounded-lg border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20"
+            >
+              Email
+            </a>
+          </div>
 
           {/* Technical Support */}
-          <a
-            href={`mailto:${supportEmail}`}
-            className="flex items-center justify-between gap-4 px-4 py-3.5 transition hover:bg-white/5"
-          >
+          <div className="flex items-center justify-between gap-4 px-4 py-3.5">
             <div className="min-w-0">
               <p className="text-[11px] uppercase tracking-wider text-neutral-400">Technical support</p>
               <p className="font-semibold text-white">{supportEmail}</p>
@@ -83,8 +84,13 @@ export function ContactDropdown({
                 Plugin issues, bugs, installation, licenses & billing.
               </p>
             </div>
-            <span className="shrink-0 text-sm text-neutral-300">↗</span>
-          </a>
+            <a
+              href={`mailto:${supportEmail}`}
+              className="shrink-0 rounded-lg border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20"
+            >
+              Email
+            </a>
+          </div>
         </div>
       )}
     </div>
