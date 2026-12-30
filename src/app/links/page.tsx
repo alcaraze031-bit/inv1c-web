@@ -50,7 +50,6 @@ async function LinkBioContent() {
       </div>
 
       {/* Redes en píldora reactivas */}
-      <div className="w-full"><LaunchCountdown targetDate="2027-01-10T18:00:00+01:00" pluginName="TeamsPlugin" /></div>
       {links && links.length > 0 && (
         <div className="w-full flex flex-col gap-3">
           {links.filter((link) => !/correo|email|mail/i.test(link.title || "") && !(link.url || "").startsWith("mailto:")).map((link) => (
@@ -68,9 +67,10 @@ async function LinkBioContent() {
       {/* Bloques principales */}
         <div className="w-full mt-6 mb-2 text-center">
           <h2 className="font-display text-xs uppercase tracking-[0.22em] text-red-200/80">
-            Buy the plug
+            {/* Buy the pluggin */}
           </h2>
         </div>
+      <div className="w-full"><LaunchCountdown targetDate="2027-01-10T18:00:00+01:00" pluginName="TeamsPlugin" /></div>
         <div className="w-full flex flex-col gap-3 mb-7">
         {blocks && blocks.length > 0 ? (
           blocks.map((block) => {
