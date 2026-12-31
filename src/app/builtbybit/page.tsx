@@ -4,30 +4,6 @@ import { LaunchCountdown } from "@/components/LaunchCountdown";
 export default function BuiltByBitCountdownPage() {
   return (
     <main className="relative min-h-screen w-full overflow-hidden bg-[#09090b] text-white flex flex-col items-center justify-center px-6 py-16">
-      {/* Fondo: resplandor radial rojo */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 45%, rgba(220, 38, 38, 0.22) 0%, rgba(127, 29, 29, 0.08) 38%, transparent 72%)",
-        }}
-      />
-
-      {/* Fondo: cuadrícula sutil difuminada */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.16]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px)",
-          backgroundSize: "44px 44px",
-          maskImage: "radial-gradient(circle at center, black 35%, transparent 80%)",
-          WebkitMaskImage: "radial-gradient(circle at center, black 35%, transparent 80%)",
-        }}
-      />
-
-      {/* Viñeta oscura en bordes */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,rgba(0,0,0,0.85)_100%)]" />
-
       {/* Botón volver */}
       <Link
         href="/links"
@@ -38,8 +14,7 @@ export default function BuiltByBitCountdownPage() {
 
       {/* Contenido principal */}
       <div className="relative z-10 flex w-full max-w-4xl flex-col items-center text-center">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-950/30 px-4 py-1.5 text-[11px] uppercase tracking-[0.25em] text-red-200 backdrop-blur-md">
-          <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
+        <div className="mb-6 inline-flex items-center rounded-full border border-red-500/30 bg-red-950/30 px-4 py-1.5 text-[11px] uppercase tracking-[0.25em] text-red-200 backdrop-blur-md">
           BuiltByBit Release
         </div>
 
