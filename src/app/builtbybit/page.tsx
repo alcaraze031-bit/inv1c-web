@@ -23,13 +23,13 @@ export default function BuiltByBitCountdownPage() {
         </h1>
 
         <p className="mb-10 max-w-md text-xs uppercase tracking-[0.2em] text-zinc-400 sm:text-sm">
-          15+ gameplay events · Launching January 10, 2027
+          15+ gameplay events · Launching January 4, 2027 10:00:00 GMT+0100
         </p>
 
         {/* Tarjeta translúcida con el contador */}
         <div className="w-full rounded-2xl border border-red-500/20 bg-neutral-950/60 p-6 shadow-[0_0_80px_rgba(220,38,38,0.12)] backdrop-blur-xl sm:p-10">
           <LaunchCountdown
-            targetDate="2027-01-10T18:00:00+01:00"
+            targetDate="2027-01-04T10:00:00+01:00"
             pluginName="TeamsPlugin"
           />
         </div>

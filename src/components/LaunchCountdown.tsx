@@ -34,7 +34,7 @@ function getTimeLeft(targetIso: string) {
 }
 
 export function LaunchCountdown({
-  targetDate = "2027-01-10T18:00:00+01:00",
+  targetDate = "2027-01-04T10:00:00+01:00",
   pluginName,
 }: LaunchCountdownProps) {
   const [slots, setSlots] = useState(INITIAL_SLOTS);
