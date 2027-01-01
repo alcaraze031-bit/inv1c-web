@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LaunchCountdown } from "@/components/LaunchCountdown";
+import { GlitchCountdown } from "@/components/GlitchCountdown";
 
 export default function BuiltByBitCountdownPage() {
   return (
@@ -28,10 +28,7 @@ export default function BuiltByBitCountdownPage() {
 
         {/* Tarjeta translúcida con el contador */}
         <div className="w-full rounded-2xl border border-red-500/20 bg-neutral-950/60 p-6 shadow-[0_0_80px_rgba(220,38,38,0.12)] backdrop-blur-xl sm:p-10">
-          <LaunchCountdown
-            targetDate="2027-01-04T10:00:00+01:00"
-            pluginName="TeamsPlugin"
-          />
+          <GlitchCountdown />
         </div>
       </div>
     </main>
