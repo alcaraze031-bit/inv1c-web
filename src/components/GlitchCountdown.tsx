@@ -60,10 +60,6 @@ export function GlitchCountdown({
           </div>
         ))}
       </div>
-
-      <p className="mt-4 text-xs tracking-wide text-white/60">
-        {message}
-      </p>
     </div>
   );
 }
