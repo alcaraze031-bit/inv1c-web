@@ -22,9 +22,14 @@ export default function BuiltByBitCountdownPage() {
           TeamsPlugin
         </h1>
 
-        <p className="mb-10 max-w-md text-xs uppercase tracking-[0.2em] text-zinc-400 sm:text-sm">
-          15+ gameplay events · Release date TBA
+        <div className="mb-10 max-w-2xl text-center">
+        <p className="font-display mb-2 text-lg font-bold uppercase tracking-[0.22em] text-red-400 sm:text-2xl">
+          Release date: To Be Announced
         </p>
+        <p className="text-sm uppercase tracking-[0.14em] text-zinc-200 sm:text-base">
+          Stay tuned on our socials to be the first to know the official release date.
+        </p>
+      </div>
 
         {/* Tarjeta translúcida con el contador */}
         <div className="w-full rounded-2xl border border-red-500/20 bg-neutral-950/60 p-6 shadow-[0_0_80px_rgba(220,38,38,0.12)] backdrop-blur-xl sm:p-10">
