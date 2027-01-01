@@ -23,7 +23,7 @@ export default function BuiltByBitCountdownPage() {
         </h1>
 
         <p className="mb-10 max-w-md text-xs uppercase tracking-[0.2em] text-zinc-400 sm:text-sm">
-          15+ gameplay events · Launching January 4, 2027 10:00:00 GMT+0100
+          15+ gameplay events · Release date TBA
         </p>
 
         {/* Tarjeta translúcida con el contador */}
